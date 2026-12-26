@@ -280,7 +280,7 @@
   async function loadJobs() {
     document.getElementById('tableBody').innerHTML = `<div class="loading-state"><div class="dots"><span></span><span></span><span></span></div><div style="margin-top:14px">Fetching listings…</div></div>`;
     try {
-      allJobs = await (await fetch('http://localhost:5000/jobs')).json();
+      allJobs = await (await fetch('https://agri-connect-dgrm.onrender.com/jobs')).json();
       const open = allJobs.filter(j => (j.status || 'Open').toLowerCase() === 'open').length;
       document.getElementById('statTotal').textContent = allJobs.length;
       document.getElementById('statOpen').textContent = open;
@@ -335,7 +335,7 @@
     const newStatus = select.value;
     select.className = `status-select ${newStatus === 'Open' ? 'status-open-select' : 'status-closed-select'}`;
     try {
-      await fetch(`http://localhost:5000/jobs/${id}`, {
+      await fetch(`https://agri-connect-dgrm.onrender.com/jobs/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus })
