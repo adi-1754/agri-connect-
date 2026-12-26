@@ -5,7 +5,7 @@ async function postJob() {
     const wage = document.getElementById("wage").value;
     const location = document.getElementById("location").value;
   
-    const res = await fetch("http://localhost:5000/jobs", {
+    const res = await fetch("https://agri-connect-dgrm.onrender.com/jobs", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
