@@ -460,7 +460,7 @@
 
   async function loadPostedJobs(phone) {
     try {
-      const res = await fetch('http://localhost:5000/jobs');
+      const res = await fetch('https://agri-connect-dgrm.onrender.com/jobs');
       const jobs = await res.json();
       const mine = jobs.filter(j => j.phone === phone);
       const list = document.getElementById('postedList');
@@ -497,7 +497,7 @@
     }
 
     try {
-      const res = await fetch('http://localhost:5000/jobs', {
+      const res = await fetch('https://agri-connect-dgrm.onrender.com/jobs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, phone, title, wage, location, status: 'Open' })
